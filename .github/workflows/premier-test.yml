@@ -13,11 +13,17 @@ jobs:
       - name: Recuperer le code
         uses: actions/checkout@v4
 
-      - name: Verifier index.html
-        run: test -f index.html
+      - name: Verifier la presence des fichiers (HTML, CSS, JS)
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
 
-      - name: Verifier le titre du site
-        run: grep -q "<title>" index.html
+      - name: Verifier les balises et liaisons dans index.html
+        run: |
+          grep -q "<title>" index.html
+          grep -q "style.css" index.html
+          grep -q "script.js" index.html
 
       - name: Afficher le resultat
-        run: echo "Tous les tests sont reussis !"
+        run: echo "Tous les fichiers HTML, CSS et JS sont valides !"
