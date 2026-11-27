@@ -2,12 +2,68 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Mon premier site CI/CD</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio DevOps & CI/CD — TCHAPDA</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Bienvenue sur mon site !</h1>
-    <p>Mon premier projet avec GitHub Actions.</p>
+    <header>
+        <span class="badge">● Déployé automatiquement via GitHub Actions</span>
+        <h1>Architecture & Déploiement CI/CD</h1>
+        <p>Vitrine interactive réalisée dans le cadre des travaux pratiques sur Git, l'Intégration Continue et le Déploiement Continu.</p>
+    </header>
 
-    <p>Mise à jour déployée automatiquement via CI/CD !</p>
+    <main>
+        <h2>Ce que ce projet met en œuvre</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. Contrôle de version (Git)</h3>
+                <p>Gestion de l'historique du code, travail collaboratif par branches isolées et fusion sécurisée sur la branche principale.</p>
+            </div>
+            <div class="card">
+                <h3>2. Intégration Continue (CI)</h3>
+                <p>Exécution automatique de tests de conformité sur un runner Ubuntu à chaque commit pour bloquer toute régression.</p>
+            </div>
+            <div class="card">
+                <h3>3. Déploiement Continu (CD)</h3>
+                <p>Création d'un artefact web et mise en ligne instantanée sur GitHub Pages sans aucune manipulation manuelle.</p>
+            </div>
+        </div>
+
+        <section class="simulator">
+            <div class="sim-header">
+                <div>
+                    <h2>Simulateur de Pipeline CI/CD</h2>
+                    <p style="color: #8b949e; font-size: 0.9rem;">Testez en direct le déroulement d'un workflow GitHub Actions</p>
+                </div>
+                <button id="run-pipeline-btn">▶ Lancer le pipeline</button>
+            </div>
+
+            <div class="pipeline-steps">
+                <div class="step">
+                    <span>1. actions/checkout@v4 — Récupération du dépôt</span>
+                    <span class="status">⏸ Prêt</span>
+                </div>
+                <div class="step">
+                    <span>2. CI Tests — Vérification HTML, CSS & JS</span>
+                    <span class="status">⏸ Prêt</span>
+                </div>
+                <div class="step">
+                    <span>3. actions/upload-pages-artifact — Création de l'artefact</span>
+                    <span class="status">⏸ Prêt</span>
+                </div>
+                <div class="step">
+                    <span>4. actions/deploy-pages — Publication en production</span>
+                    <span class="status">⏸ Prêt</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Réalisé par <strong>TCHAPDA</strong> • Dernière consultation : <span id="deploy-time"></span></p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
