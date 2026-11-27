@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Récupérer le code du dépôt
+        uses: actions/checkout@v4
+        
       - name: Afficher un message
         run: echo "Bonjour, mon premier pipeline CI !"
 
